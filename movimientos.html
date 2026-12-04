@@ -1,0 +1,99 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Registrar Entrada o Salida de Equipo</h5>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Equipo</label>
+                    <select name="equipo_id" class="form-select" required>
+                        <option value="">Seleccione un equipo...</option>
+                        {% for eq in equipos %}
+                        <option value="{{ eq.id }}">{{ eq.codigo_bien }} - {{ eq.tipo }} {{ eq.marca }} {{ eq.modelo }} ({{ eq.ubicacion_actual }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Tipo de Movimiento</label>
+                    <select name="tipo_movimiento" class="form-select" required>
+                        <option value="SALIDA">SALIDA</option>
+                        <option value="ENTRADA">ENTRADA</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Origen / Destino</label>
+                    <input type="text" name="origen_destino" class="form-control" placeholder="Ej: Lab. Computacion 1" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Responsable que Entrega</label>
+                    <input type="text" name="responsable_entrega" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Responsable que Recibe</label>
+                    <input type="text" name="responsable_recibe" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Motivo</label>
+                <textarea name="motivo" class="form-control" rows="2" placeholder="Prestamo, soporte tecnico, traslado, asignacion..." required></textarea>
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary">Registrar Movimiento</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Historial de Entradas y Salidas</h5>
+        <a href="{{ url_for('descargar_movimientos_pdf') }}" class="btn btn-danger btn-sm">
+            Descargar PDF
+        </a>
+    </div>
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Fecha</th>
+                    <th>Tipo</th>
+                    <th>Cod. Bien</th>
+                    <th>Equipo</th>
+                    <th>Origen / Destino</th>
+                    <th>Entrega</th>
+                    <th>Recibe</th>
+                    <th>Motivo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mov in historial %}
+                <tr>
+                    <td>{{ mov.fecha_movimiento.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td>
+                        <span class="badge bg-{{ 'warning text-dark' if mov.tipo_movimiento == 'SALIDA' else 'success' }}">
+                            {{ mov.tipo_movimiento }}
+                        </span>
+                    </td>
+                    <td class="fw-bold">{{ mov.equipo.codigo_bien if mov.equipo else 'N/A' }}</td>
+                    <td>{{ mov.equipo.tipo ~ ' ' ~ mov.equipo.marca if mov.equipo else 'N/A' }}</td>
+                    <td>{{ mov.origen_destino }}</td>
+                    <td>{{ mov.responsable_entrega }}</td>
+                    <td>{{ mov.responsable_recibe }}</td>
+                    <td>{{ mov.motivo }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="8" class="text-center text-muted">No hay movimientos registrados aun.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

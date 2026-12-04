@@ -1,0 +1,73 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-dark shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">Total Activos Registrados</h6>
+                <h2 class="mb-0">{{ total }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">Equipos Operativos</h6>
+                <h2 class="mb-0">{{ operativos }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-warning shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">En Reparacion / Revision</h6>
+                <h2 class="mb-0">{{ reparacion }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Inventario General de Activos Informaticos</h5>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('descargar_inventario_pdf') }}" class="btn btn-danger btn-sm">
+                Descargar PDF
+            </a>
+            <a href="{{ url_for('registrar_equipo') }}" class="btn btn-primary btn-sm">+ Nuevo Equipo</a>
+        </div>
+    </div>
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Cod. Bien UDO</th>
+                    <th>Serial</th>
+                    <th>Tipo</th>
+                    <th>Marca / Modelo</th>
+                    <th>Ubicacion Actual</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for eq in equipos %}
+                <tr>
+                    <td class="fw-bold">{{ eq.codigo_bien }}</td>
+                    <td>{{ eq.serial }}</td>
+                    <td>{{ eq.tipo }}</td>
+                    <td>{{ eq.marca }} {{ eq.modelo }}</td>
+                    <td>{{ eq.ubicacion_actual }}</td>
+                    <td>
+                        <span class="badge bg-{{ 'success' if eq.estado == 'Operativo' else ('warning' if eq.estado == 'En Reparacion' else 'danger') }}">
+                            {{ eq.estado }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted">No hay activos registrados aun.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

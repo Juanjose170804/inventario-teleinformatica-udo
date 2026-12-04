@@ -1,0 +1,63 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 700px;">
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Registrar Activo Informático</h5>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Código Bien Nacional / UDO *</label>
+                    <input type="text" name="codigo_bien" class="form-control" placeholder="Ej: UDO-MN-0452" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Número de Serial *</label>
+                    <input type="text" name="serial" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Tipo de Equipo *</label>
+                    <select name="tipo" class="form-select" required>
+                        <option value="CPU / Desktop">CPU / Desktop</option>
+                        <option value="Monitor">Monitor</option>
+                        <option value="Laptop">Laptop</option>
+                        <option value="Switch / Router">Switch / Router</option>
+                        <option value="Impresora">Impresora</option>
+                        <option value="Servidor">Servidor</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Marca *</label>
+                    <input type="text" name="marca" class="form-control" placeholder="Ej: Dell, HP, Cisco" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Modelo *</label>
+                    <input type="text" name="modelo" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Estado Inicial</label>
+                    <select name="estado" class="form-select">
+                        <option value="Operativo">Operativo</option>
+                        <option value="En Reparacion">En Reparacion</option>
+                        <option value="Dañado">Dañado</option>
+                        <option value="Desincorporado">Desincorporado</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Ubicacion Inicial</label>
+                    <input type="text" name="ubicacion_actual" class="form-control" value="Delegacion de Teleinformatica" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Especificaciones Técnicas (RAM, CPU, Almacenamiento, IP/MAC)</label>
+                    <textarea name="especificaciones" class="form-control" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="mt-4 d-flex justify-content-end gap-2">
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Guardar Activo</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
